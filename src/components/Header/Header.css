@@ -1,0 +1,238 @@
+
+
+/* Header */
+
+.header {
+    color: var(--text-color);
+    margin-top: 14rem;
+}
+
+/* Header Con */
+
+.header-con {
+    border-bottom: var(--nav-border) 1px solid;
+    height: 70vh;
+}
+.header-text {
+    text-align: center;
+
+}
+/* 🔥 ดัน h2 ไปขวา */
+.header-text h2 {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-60%);
+
+    font-size: 2rem;
+    /* opacity: 0.6; */
+    margin-right: 4rem;
+    border: 2px solid var(--nav-border);
+    padding: 3rem;
+}
+
+
+
+.header-text h1 {
+    font-size: 4rem;
+}
+
+.header-intro {
+    margin-top: 0.5rem;
+}
+
+/* Header Introduce */
+
+.header-con ul{
+    margin-top: 1.5rem;
+    display: flex;
+    list-style: none;
+    display: flex;
+    justify-content: center; /* 🔥 ตัวนี้ */
+    align-items: center;
+}
+
+.header-con ul li {
+    margin-right: 1rem;
+}
+
+.header-con ul li a {
+    color: var(--link-color);
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 999px;
+
+    background-color: rgba(29, 78, 216, 0.08); /* ฟ้าอ่อนโปร่ง */
+    border: 1px solid rgba(29, 78, 216, 0.2);
+
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+.header-con ul li a:hover {
+    background-color: #1D4ED8;
+    color: #ffffff;
+    border-color: #1D4ED8;
+
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(29, 78, 216, 0.25);
+}
+
+.header-con ul li a {
+    position: relative;
+}
+
+.header-con ul li a::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 4px;
+    width: 0;
+    height: 2px;
+    background-color: #1D4ED8;
+    transition: 0.3s;
+    transform: translateX(-50%);
+}
+
+.header-con ul li a:hover::after {
+    width: 60%;
+}
+
+body.dark .header-con ul li a {
+    background-color: rgba(96, 165, 250, 0.10);
+    border: 1px solid rgba(96, 165, 250, 0.25);
+}
+
+
+/* LOGO */
+
+.container-logo {
+    margin-top: 4rem;
+    background-color: var(--nav-border);
+    border-radius: 30px;
+    padding: 30px 0;
+
+    @media (max-width:1024px) {
+        border-radius: 0px;
+    }
+    .marquee {
+        width: 100vw;
+        max-width: 100%;
+        height: 128px;
+        overflow: hidden;
+        position: relative;
+        .track {
+            position: absolute;
+            white-space: nowrap;
+            will-change: tranform;
+            animation: marquee 40s linear infinite;
+            display: flex;
+            gap: 10px;
+        }
+    }  
+}
+
+@keyframes marquee {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+@media (max-width: 790px) {
+
+    .header-text {
+        margin-top: -6rem;
+        margin-left: 1.5rem;
+        padding-right: 0;
+    }
+
+    .header-text h2 {
+        position: static; /* 🔥 ตัวสำคัญ */
+        transform: none;
+
+        margin-top: 1.5rem; /* ดันลงใต้ h1 */
+
+        padding: 1.5rem;
+        font-size: 1.3rem;
+    }
+
+    .container-logo {
+        margin-top: 4rem;
+        padding: 15px 0;
+        border-radius: 10px;
+        width: 90%;
+        margin-left: 2rem;
+    }
+
+    .marquee {
+        height: 80px;
+    }
+
+    .track {
+        gap: 20px; /* 🔥 ลดช่องว่าง */
+    }
+
+
+}
+
+/* 🔥 fade + slide up */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeOnly {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.header-text p {
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards;
+  animation-delay: 0.2s;
+}
+
+.header-text h1 {
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards;
+  animation-delay: 0.4s;
+}
+
+.header-intro {
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards;
+  animation-delay: 0.6s;
+}
+
+.header-con ul {
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards;
+  animation-delay: 0.8s;
+}
+
+
+
+.container-logo {
+  opacity: 0;
+  animation: fadeUp 1s ease forwards;
+  animation-delay: 1.2s;
+}
+
+.header-text h2 {
+  opacity: 0;
+  animation: fadeOnly 0.8s ease forwards;
+  animation-delay: 1s;
+}

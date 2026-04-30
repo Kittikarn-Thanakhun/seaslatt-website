@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap');
+
+
+* {
+    font-family: 'Prompt', 'Poppins', sans-serif;
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    color: var(--text-color);
+}
+
+/* Color */
+
+:root{
+    --body-color: #F5F7FB;
+
+    --nav-color: #FFFFFF;
+    --nav-border: #E5E7EB;
+
+    --side-nav: #FFFFFF;
+
+    --text-color: #374151;
+    --text-hover: #111827;
+
+    --accent-color: #1D4ED8; /* 🔵 น้ำเงินเข้ม */
+
+    --link-color: #1D4ED8; /* น้ำเงินให้ลิงก์เด่น */
+
+}
+
+body.dark {
+    --body-color: #18191A;
+
+    --nav-color: #242526;
+    --nav-border: #3A3B3C;   /* เส้นใต้ใน dark */
+
+    --side-nav: #242526; /* เทาเข้ม ดูสะอาด */
+
+    --text-color: #E5E7EB;
+    --text-hover: #ffffff;   /* hover ใน dark */
+
+    --accent-color: #3B82F6; /* ฟ้าสว่างขึ้นนิดใน dark */
+
+    --link-color: #60A5FA; /* ฟ้าอ่อนใน dark */
+
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Body */
+
+body {
+    height: 100vh;
+    background-color: var(--body-color);
+}
+
+#home,
+#services,
+#projects,
+#contact {
+  scroll-margin-top: 100px;
+}
+
+/* Con */
+
+.container {
+    max-width: 1140px;
+    margin: 0 auto;
+}
+
+h2 {
+    font-size: 3.5rem;
+}
+
+/* ก้อนหลัก (ที่คุณมีอยู่แล้ว ปรับนิดหน่อย) */
+body::after {
+    content: "";
+    position: fixed;
+    right: -120px;
+    top: 20%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, var(--accent-color), transparent 70%);
+    filter: blur(140px);
+    opacity: 0.25;
+    z-index: -1;
+}
+
+/* 🔥 ก้อนรอง (เพิ่ม depth) */
+body::before {
+    content: "";
+    position: fixed;
+    right: 10%;
+    top: 60%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, #9333EA, transparent 70%);
+    filter: blur(120px);
+    opacity: 0.2;
+    z-index: -1;
+}
+
+body {
+    background: linear-gradient(
+        135deg,
+        var(--body-color),
+        #eef2ff
+    );
+}
+
+body.dark {
+    background: linear-gradient(
+        135deg,
+        #18191A,
+        #111827
+    );
+}
+
+/* ก้อนหลัก */
+body.dark::after {
+    content: "";
+    position: fixed;
+    right: -120px;
+    top: 20%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, #3B82F6, transparent 70%);
+    filter: blur(140px);
+    opacity: 0.25;
+    z-index: -1;
+}
+
+/* ก้อนรอง */
+body.dark::before {
+    content: "";
+    position: fixed;
+    right: 10%;
+    top: 60%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, #8B5CF6, transparent 70%);
+    filter: blur(120px);
+    opacity: 0.2;
+    z-index: -1;
+}
+

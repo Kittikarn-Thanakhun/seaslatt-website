@@ -1,0 +1,181 @@
+.why-sec {
+    margin-top: 3rem;
+}
+
+.why-wrapper {
+    padding-bottom: 4rem;
+    border-bottom: 1px solid var(--nav-border);
+}
+
+/* title */
+.why-text {
+    text-align: center;
+}
+
+.why-text h2 {
+    margin-bottom: 3rem;
+    position: relative;
+    display: inline-block;
+}
+
+/* เส้นใต้ */
+.why-text h2::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -10px;
+    transform: translateX(-50%);
+    width: 50%;
+    height: 4px;
+    background: var(--accent-color);
+}
+
+/* grid */
+.why-box-wrapper {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    grid-template-rows: repeat(2, 180px);
+    gap: 24px;
+}
+
+/* card */
+.why {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    align-content: center;
+
+    border-radius: 20px;
+    padding: 24px;
+
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(12px);
+
+    border: 1px solid var(--nav-border);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+
+
+}
+
+/* 🔥 dark mode card */
+body.dark .why {
+    background: rgba(36,37,38,0.7);
+    border: 1px solid var(--nav-border);
+}
+
+/* title */
+.why h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-color);
+}
+
+/* icon */
+.why i {
+    margin-bottom: 0.5rem;
+
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    color: var(--accent-color);
+
+    background: rgba(29, 78, 216, 0.1);
+    border: 1px solid rgba(29, 78, 216, 0.2);
+
+    transition: all 0.3s ease;
+}
+
+/* 🔥 dark mode icon */
+body.dark .why i {
+    background: rgba(59,130,246,0.15);
+    border: 1px solid rgba(59,130,246,0.3);
+}
+
+/* description */
+.why p {
+    font-size: 0.9rem;
+    opacity: 0.7;
+    line-height: 1.5;
+    width: 90%;
+}
+
+/* hover */
+.why:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    border-color: var(--accent-color);
+}
+
+/* hover icon */
+.why:hover i {
+    background: var(--accent-color);
+    color: #fff;
+    transform: scale(1.1);
+}
+
+/* glow */
+.why::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    background: radial-gradient(circle, var(--accent-color), transparent 70%);
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.why:hover::after {
+    opacity: 0.1;
+}
+
+/* 🔥 เริ่มต้น (ซ่อนก่อน) */
+.reveal {
+  opacity: 0;
+  transform: translateY(80px);
+  transition: all 0.8s ease;
+}
+
+/* 🔥 ตอนโผล่ */
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.why {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: all 0.6s ease;
+}
+
+/* 🔥 trigger */
+.reveal.show .why {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* delay ทีละกล่อง */
+.reveal.show .why:nth-child(1) { transition-delay: 0.1s; }
+.reveal.show .why:nth-child(2) { transition-delay: 0.2s; }
+.reveal.show .why:nth-child(3) { transition-delay: 0.3s; }
+.reveal.show .why:nth-child(4) { transition-delay: 0.4s; }
+.reveal.show .why:nth-child(5) { transition-delay: 0.5s; }
+.reveal.show .why:nth-child(6) { transition-delay: 0.6s; }
+
+
+/* mobile */
+@media (max-width: 790px) {
+    .why-box-wrapper {
+        grid-template-columns: repeat(2,1fr);
+        grid-template-rows: auto;
+        margin: 0 1rem;
+    }
+
+    .why {
+        height: auto;
+    }
+}

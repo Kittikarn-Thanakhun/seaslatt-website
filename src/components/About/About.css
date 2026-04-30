@@ -1,0 +1,166 @@
+.about {
+    color: var(--text-color);
+    margin-top: 4rem;
+}
+
+.about {
+    display: flex;
+    align-items: center;
+}
+
+/* About text */
+
+.about-text {
+    display: flex;
+    flex-direction: column;
+}
+
+/* About Con */
+
+.about-con {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 4rem;
+    border-bottom:var(--nav-border) 1px solid ;
+}
+
+/* About img */
+
+
+.about-img img {
+    width: 500px; 
+    height: 550px;
+    display: block;
+    margin-top: 1rem;
+    margin-right: 4rem;
+    object-fit: contain;
+}
+
+
+/* About Text */
+
+
+.about-text {
+    flex: 1; /* ให้กินพื้นที่ที่เหลือ */
+}
+
+.about-text p {
+    margin-top: 2rem;
+    line-height: 1.6;
+    word-wrap: break-word;
+}
+
+.about-text h2 {
+    font-size: 4rem;
+}
+
+
+.about-text {
+    display: flex;
+    flex-direction: column; /* 👈 สำคัญ */
+}
+
+.about-icons {
+    display: flex;
+    gap: 10px;
+}
+
+.about-icons a {
+    color: var(--text-color);
+    font-size: 1.5rem;
+    transition: 0.3s;
+}
+
+.about-icons a:hover {
+    transform: translateY(-3px);
+    color: var(--accent-color);
+}
+
+/* layout เดิม */
+.about-title {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.about-title h2 {
+    font-size: 4rem;
+    margin: 0;
+}
+
+/* ตัวคำ About */
+.about-title h2 .about-word {
+    position: relative;
+    display: inline-block;
+}
+
+/* 🔥 เส้นใต้ตรงกลาง */
+.about-title h2 .about-word::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -10px;
+    transform: translateX(-50%);
+    width: 50%;
+    height: 4px;
+    background: var(--accent-color);
+}
+
+@media (max-width: 790px) {
+
+    .about-con {
+        flex-direction: column; /* 🔥 เปลี่ยนแนว */
+        align-items: center;
+    }
+
+    .about-img {
+        margin-top: 1rem;
+    }
+
+    .about-img img {
+        width: 100%;
+        max-width: 400px;
+        margin: 0 auto; /* จัดกลาง */
+    }
+
+    .about-text {
+        margin-top: 2rem;
+        width: 100%;
+    }
+    .about-icons {
+        margin-top: 2rem;
+    }
+
+    .about-title {
+        flex-direction: column; /* 🔥 ไอคอนลงมาใต้ */
+        align-items: center;
+        gap: 10px;
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    .about-text p {
+        text-align: center;
+        width: 90%;
+        margin: 0 auto;
+    }
+}
+
+
+.about-img,
+.about-text {
+    opacity: 0;
+    transform: translateY(60px);
+    transition: all 0.8s ease;
+}
+
+.about.show .about-img {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.about.show .about-text {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.2s;
+}

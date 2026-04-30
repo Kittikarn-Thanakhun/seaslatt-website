@@ -1,0 +1,144 @@
+.artist {
+    margin-top: 4rem;
+}
+
+.artist-title {
+    display: flex;
+    align-items: center;   /* 🔥 ทำให้ตรงแกนเดียวกัน */
+    justify-content: center;
+    gap: 30px;
+}
+
+.artist-title h2 {
+    position: relative;
+    display: inline-block;
+}
+
+.artist-title h2::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -15px;
+    transform: translateX(-50%);
+    width: 50%;
+    height: 5px;
+    background: var(--accent-color);
+}
+
+.artist-title a {
+    display: flex;
+    align-items: center;
+    font-size: 25px;
+    color: var(--text-color);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.artist-title a:hover {
+    color: var(--accent-color);
+    transform: translateY(-3px); /* ลอยขึ้น */
+}
+
+.artist-img {
+    display: flex;
+    margin-top: 4rem;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin-right: 2rem;
+    margin-bottom: 3rem;
+}
+
+.artist-img img {
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.artist-text {
+    max-width: 70%;
+}
+
+.artist-text h3{
+    margin-bottom: 2rem;
+    display: flex;
+    font-size: 3rem;
+}
+
+.artist-text p {
+    line-height: 1.6;
+    word-wrap: break-word;
+    font-size: 18px;
+    margin-bottom: 3rem;
+}
+
+@media (max-width: 790px) {
+
+  .artist-title {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .artist-title h2 {
+    margin-bottom: 2rem;
+  }
+
+  .artist-title a {
+    font-size: 3rem;
+  }
+
+  .artist-img img {
+    width: 90%;
+  }
+
+  .artist-text {
+    max-width: 90%;
+    margin-left: 3rem;
+  }
+
+  .artist-text h3 {
+    font-size: 2rem;
+  }
+
+  .artist-text p {
+    font-size: 16px;
+  }
+}
+
+/* 🔥 base (ก่อนแสดง) */
+.reveal {
+  opacity: 0;
+  transform: translateY(80px);
+  transition: all 0.8s ease;
+}
+
+/* 🔥 ตอนโผล่ */
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 🔥 แยก animation ทีละส่วน (สวยขึ้น) */
+.artist-title,
+.artist-img,
+.artist-text {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: all 0.8s ease;
+}
+
+.reveal.show .artist-title {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal.show .artist-img {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.2s;
+}
+
+.reveal.show .artist-text {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.4s;
+}
