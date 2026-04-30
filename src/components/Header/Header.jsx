@@ -27,8 +27,8 @@ function Header() {
             </p>
 
             <ul>
-              <li><a href="#" className="header-project">Project</a></li>
-              <li><a href="#" className="header-about">About Me</a></li>
+              <li><a href="#projects" className="header-project">My Projects</a></li>
+              <li><a href="#contact" className="header-about">Contact</a></li>
             </ul>
 
             {/* <h2>• Frontend Developer <br />• Web Designer <br />• Music Creator</h2> */}
